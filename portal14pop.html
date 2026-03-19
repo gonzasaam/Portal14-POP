@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portal14 POP – Vinil, Etiquetado & Personalización</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa-fuerte: #e8457a;
+      --rosa-medio: #f06fa0;
+      --rosa-claro: #ffd6e7;
+      --rosa-suave: #fff0f5;
+      --blanco: #ffffff;
+      --gris-texto: #3a2a30;
+    }
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--blanco);
+      color: var(--rosa-fuerte);
+    }
+ 
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--rosa-claro);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%;
+      height: 70px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--rosa-fuerte);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--rosa-medio); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--rosa-fuerte);
+      font-weight: 500; font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--rosa-medio); }
+ 
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 8% 80px;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(240,111,160,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(232,69,122,0.09) 0%, transparent 55%),
+        var(--blanco);
+      position: relative; overflow: hidden;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--rosa-suave);
+      border: 1px solid var(--rosa-claro);
+      color: var(--rosa-fuerte);
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 50px;
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--rosa-fuerte);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--rosa-medio);
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #b06080;
+      max-width: 520px; margin: 1.5rem auto 2.5rem;
+      line-height: 1.7; font-weight: 300;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.45s ease both;
+    }
+    .btn-primary {
+      background: var(--rosa-fuerte);
+      color: var(--blanco); border: none;
+      padding: 14px 34px; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(232,69,122,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,69,122,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--rosa-fuerte);
+      border: 1.5px solid var(--rosa-fuerte);
+      padding: 14px 34px; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--rosa-suave);
+    }
+ 
+    /* decoración hero */
+    .hero-deco {
+      position: absolute; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rosa-claro), transparent);
+      opacity: 0.5; pointer-events: none;
+    }
+    .deco1 { width: 320px; height: 320px; top: -60px; right: -80px; }
+    .deco2 { width: 180px; height: 180px; bottom: 60px; left: -50px; }
+ 
+    /* ── SECCIONES GENERALES ── */
+    section { padding: 90px 8%; }
+    .section-label {
+      font-size: 0.75rem; letter-spacing: 3px;
+      text-transform: uppercase; font-weight: 500;
+      color: var(--rosa-medio); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--rosa-fuerte);
+      margin-bottom: 1rem; line-height: 1.15;
+    }
+    .section-sub {
+      color: #b06080; font-weight: 300;
+      font-size: 1.05rem; max-width: 520px;
+      line-height: 1.7; margin-bottom: 3rem;
+    }
+ 
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--rosa-suave); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      border: 1.5px solid var(--rosa-claro);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 35px rgba(232,69,122,0.12);
+    }
+    .card-icon {
+      width: 48px; height: 48px; margin-bottom: 1rem;
+      background: var(--rosa-suave); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-icon svg { width: 24px; height: 24px; stroke: var(--rosa-fuerte); fill: none; stroke-width: 1.8; }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--rosa-fuerte);
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.9rem; color: #b06080;
+      line-height: 1.65; font-weight: 300;
+    }
+ 
+    /* ── CATÁLOGO ── */
+    #catalogo { background: var(--blanco); }
+    .catalogo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .producto {
+      border-radius: 16px; overflow: hidden;
+      border: 1.5px solid var(--rosa-claro);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(232,69,122,0.15);
+    }
+    .producto-img {
+      height: 170px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--rosa-suave), var(--rosa-claro));
+    }
+    .producto-img span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--rosa-fuerte); letter-spacing: 1px;
+      text-transform: uppercase; text-align: center; padding: 0 1rem;
+    }
+    .producto-info { padding: 1.2rem 1.4rem; }
+    .producto-info h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--rosa-fuerte);
+      margin-bottom: 0.3rem;
+    }
+    .producto-info p {
+      font-size: 0.82rem; color: #b06080; font-weight: 300;
+    }
+    .producto-badge {
+      display: inline-block; margin-top: 0.6rem;
+      background: var(--rosa-suave); color: var(--rosa-fuerte);
+      border: 1px solid var(--rosa-claro);
+      font-size: 0.72rem; padding: 3px 12px;
+      border-radius: 50px; font-weight: 500;
+    }
+ 
+    /* ── CONSULTA DE PRECIOS ── */
+    #precios { background: var(--rosa-suave); }
+    .precios-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .precios-info p {
+      color: #b06080; font-weight: 300; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #25d366; color: white;
+      padding: 13px 28px; border-radius: 50px;
+      text-decoration: none; font-weight: 500;
+      font-size: 0.95rem; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.3);
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37,211,102,0.4);
+    }
+    .form-card {
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 2.5rem;
+      border: 1.5px solid var(--rosa-claro);
+      box-shadow: 0 4px 25px rgba(232,69,122,0.07);
+    }
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--rosa-fuerte);
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.82rem;
+      font-weight: 500; color: var(--rosa-fuerte);
+      margin-bottom: 0.4rem; letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 11px 16px;
+      border: 1.5px solid var(--rosa-claro);
+      border-radius: 10px; font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--gris-texto);
+      background: var(--blanco);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--rosa-fuerte);
+    }
+    .form-group textarea { height: 90px; }
+    .form-card button {
+      width: 100%; padding: 13px;
+      background: var(--rosa-fuerte); color: var(--blanco);
+      border: none; border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .form-card button:hover {
+      background: var(--rosa-medio);
+      transform: translateY(-1px);
+    }
+ 
+    /* success msg */
+    .success-msg {
+      display: none; text-align: center;
+      padding: 1.2rem; background: #fff0f5;
+      border: 1.5px solid var(--rosa-claro);
+      border-radius: 12px; color: var(--rosa-fuerte);
+      font-weight: 500; margin-top: 1rem;
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--rosa-fuerte);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 2.5rem 8%;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900;
+      color: white; margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.85rem; font-weight: 300; }
+ 
+    /* ── ANIMACIONES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .precios-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">Portal<span>14</span> POP</div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#precios">Cotizar</a></li>
+    <li><a href="#precios" style="color:var(--rosa-medio)">Contacto</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-deco deco1"></div>
+  <div class="hero-deco deco2"></div>
+  <div class="hero-tag">Tienda de Personalización</div>
+  <h1>Portal<em>14</em> POP</h1>
+  <p>Especialistas en Vinil, Etiquetado y Personalización. Transforma tus ideas en productos únicos con nuestra calidad de impresión.</p>
+  <div class="hero-btns">
+    <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+    <a href="#precios" class="btn-outline">Consultar Precio</a>
+  </div>
+</section>
+ 
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label">Lo que hacemos</div>
+  <h2 class="section-title">Nuestros Servicios</h2>
+  <p class="section-sub">Todo lo que necesitas para personalizar tu marca, negocio o proyecto creativo.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h3>Corte de Vinil</h3>
+      <p>Vinil decorativo, de transferencia y textil en todos los colores. Ideal para paredes, autos, camisetas y más.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <h3>Etiquetado</h3>
+      <p>Etiquetas adhesivas personalizadas para productos, envases y packaging con diseño profesional.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <h3>Personalización</h3>
+      <p>Tazas, cojines, cuadros, libretas y mucho más con tu diseño o foto favorita.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </div>
+      <h3>Impresión Digital</h3>
+      <p>Impresión de alta calidad en gran formato para banners, lonas, afiches y señalética.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-label">Productos</div>
+  <h2 class="section-title">Catálogo</h2>
+  <p class="section-sub">Explora algunos de nuestros productos y materiales disponibles.</p>
+  <div class="catalogo-grid">
+    <div class="producto">
+      <div class="producto-img"><span>Vinil<br>Adhesivo</span></div>
+      <div class="producto-info">
+        <h4>Vinil Adhesivo</h4>
+        <p>Para superficies lisas, exteriores e interiores. Alta durabilidad.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+    <div class="producto">
+      <div class="producto-img"><span>Vinil<br>Textil</span></div>
+      <div class="producto-info">
+        <h4>Vinil Textil</h4>
+        <p>Termoadhesivo para telas, ideal para camisetas y uniformes.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+    <div class="producto">
+      <div class="producto-img"><span>Etiquetas<br>Personalizadas</span></div>
+      <div class="producto-info">
+        <h4>Etiquetas Personalizadas</h4>
+        <p>En papel, polyester o transparente con acabado brillante o mate.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+    <div class="producto">
+      <div class="producto-img"><span>Tazas<br>Sublimadas</span></div>
+      <div class="producto-info">
+        <h4>Tazas Sublimadas</h4>
+        <p>Personalización con fotografías y diseños a todo color.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+    <div class="producto">
+      <div class="producto-img"><span>Cuadros<br>Decorativos</span></div>
+      <div class="producto-info">
+        <h4>Cuadros Decorativos</h4>
+        <p>Impresión en alta resolución con enmarcado incluido.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+    <div class="producto">
+      <div class="producto-img"><span>Packaging<br>& Stickers</span></div>
+      <div class="producto-info">
+        <h4>Packaging & Stickers</h4>
+        <p>Diseño y producción de empaque personalizado para tu marca.</p>
+        <span class="producto-badge">Disponible</span>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONSULTA DE PRECIOS -->
+<section id="precios">
+  <div class="section-label">Cotiza con nosotros</div>
+  <h2 class="section-title">Consulta de Precios</h2>
+  <div class="precios-wrapper">
+    <div class="precios-info">
+      <p>En Portal14 POP cada proyecto es único. Por eso ofrecemos cotizaciones personalizadas según tus medidas, materiales y cantidad.</p>
+      <p>Completa el formulario y haz clic en el botón para enviarnos tu consulta directo por WhatsApp. Te respondemos a la brevedad con el mejor precio.</p>
+    </div>
+    <div class="form-card">
+      <h3>Solicita tu cotización</h3>
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="nombre" placeholder="Tu nombre completo"/>
+      </div>
+      <div class="form-group">
+        <label>Tipo de producto</label>
+        <select id="producto">
+          <option value="">Selecciona un producto...</option>
+          <option>Vinil Adhesivo</option>
+          <option>Vinil Textil</option>
+          <option>Etiquetas Personalizadas</option>
+          <option>Tazas Sublimadas</option>
+          <option>Cuadros Decorativos</option>
+          <option>Packaging & Stickers</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripción del pedido</label>
+        <textarea id="desc" placeholder="Cuéntanos medidas, cantidad, colores u otros detalles..."></textarea>
+      </div>
+      <button id="btn-enviar" onclick="cotizarWhatsapp()">Enviar por WhatsApp</button>
+      <div class="success-msg" id="error-msg"
+           style="background:#fff5f5; border-color:#ffcccc; color:#c0392b; display:none;">
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Portal14 POP</div>
+  <p>Vinil · Etiquetado · Personalización</p>
+  <p style="margin-top:0.5rem; font-size:0.78rem; opacity:0.6;">© 2025 Portal14 POP — Todos los derechos reservados</p>
+</footer>
+ 
+<script>
+  function cotizarWhatsapp() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const prod   = document.getElementById('producto').value;
+    const desc   = document.getElementById('desc').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+ 
+    errorMsg.style.display = 'none';
+ 
+    if (!nombre || !prod) {
+      errorMsg.textContent = 'Por favor completa tu Nombre y el Tipo de producto.';
+      errorMsg.style.display = 'block';
+      return;
+    }
+ 
+    const mensaje =
+      'Hola Portal14 POP! \n\n' +
+      '*SOLICITUD DE COTIZACION*\n\n' +
+      ' Nombre: ' + nombre + '\n' +
+      ' Producto: ' + prod + '\n' +
+      ' Descripcion: ' + (desc || 'Sin descripcion adicional.') + '\n\n' +
+      ' Quedo atenta/o a su respuesta. Gracias!';
+ 
+    const url = 'https://wa.me/56934832426?text=' + encodeURIComponent(mensaje);
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
